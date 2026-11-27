@@ -1,0 +1,99 @@
+# Slotly business configuration (one business per deployment).
+# Validated with zod at startup: a typo here fails fast with a readable error.
+#
+# Demo: a fictional barbershop in Kyiv.
+
+business:
+  name: Northside Barbers
+  timezone: Europe/Kyiv
+  currency: UAH
+  address: вул. Прикладна, 1, Київ (демо)
+  phone: '+380 44 000 00 00'
+  defaultLanguage: uk
+
+booking:
+  slotStepMinutes: 15 # grid for offered start times
+  minLeadMinutes: 120 # cannot book earlier than 2 hours from now
+  horizonDays: 30 # how far ahead the calendar opens
+  freeCancelHours: 3 # cancel/reschedule free (deposit refunded) until 3h before start
+  paymentHoldMinutes: 15 # unpaid deposit bookings hold the slot this long
+  remindersMinutesBefore: [1440, 120] # 24h and 2h before
+
+# Telegram user IDs of owners (full admin: all staff agendas, /block for anyone, /stats).
+# Additional IDs can be supplied via the OWNER_TELEGRAM_IDS env variable.
+owners: []
+
+services:
+  - id: cut
+    name: { uk: Чоловіча стрижка, en: Men's haircut }
+    durationMinutes: 45
+    bufferMinutes: 10
+    priceUah: 650
+  - id: fade
+    name: { uk: Фейд, en: Skin fade }
+    durationMinutes: 60
+    bufferMinutes: 10
+    priceUah: 800
+  - id: beard
+    name: { uk: Моделювання бороди, en: Beard trim }
+    durationMinutes: 30
+    bufferMinutes: 5
+    priceUah: 450
+  - id: combo
+    name: { uk: Стрижка + борода, en: Haircut + beard }
+    durationMinutes: 75
+    bufferMinutes: 15
+    priceUah: 1000
+    depositStars: 50
+  - id: shave
+    name: { uk: Королівське гоління, en: Royal shave }
+    durationMinutes: 45
+    bufferMinutes: 10
+    priceUah: 600
+    depositStars: 50
+  - id: kids
+    name: { uk: Дитяча стрижка, en: Kids haircut }
+    durationMinutes: 30
+    bufferMinutes: 5
+    priceUah: 450
+
+staff:
+  - id: oleh
+    name: { uk: Олег, en: Oleh }
+    title: { uk: Топ-барбер, en: Senior barber }
+    telegramId: null # set to receive booking notifications and use staff commands
+    services: [cut, fade, beard, combo, shave]
+    schedule:
+      mon: { hours: '10:00-19:00', breaks: ['14:00-14:45'] }
+      tue: { hours: '10:00-19:00', breaks: ['14:00-14:45'] }
+      wed: { hours: '10:00-19:00', breaks: ['14:00-14:45'] }
+      thu: { hours: '10:00-19:00', breaks: ['14:00-14:45'] }
+      fri: { hours: '10:00-19:00', breaks: ['14:00-14:45'] }
+      sat: { hours: '10:00-16:00' }
+      sun: off
+  - id: taras
+    name: { uk: Тарас, en: Taras }
+    title: { uk: Барбер, en: Barber }
+    telegramId: null
+    services: [cut, fade, beard, combo, kids]
+    schedule:
+      mon: off
+      tue: { hours: '11:00-20:00', breaks: ['15:00-15:30'] }
+      wed: { hours: '11:00-20:00', breaks: ['15:00-15:30'] }
+      thu: { hours: '11:00-20:00', breaks: ['15:00-15:30'] }
+      fri: { hours: '11:00-20:00', breaks: ['15:00-15:30'] }
+      sat: { hours: '10:00-18:00', breaks: ['13:30-14:00'] }
+      sun: { hours: '11:00-17:00' }
+  - id: andrii
+    name: { uk: Андрій, en: Andrii }
+    title: { uk: Молодший барбер, en: Junior barber }
+    telegramId: null
+    services: [cut, beard, kids]
+    schedule:
+      mon: { hours: '09:00-18:00', breaks: ['13:00-13:30'] }
+      tue: { hours: '09:00-18:00', breaks: ['13:00-13:30'] }
+      wed: off
+      thu: { hours: '09:00-18:00', breaks: ['13:00-13:30'] }
+      fri: { hours: '09:00-18:00', breaks: ['13:00-13:30'] }
+      sat: { hours: '09:00-15:00' }
+      sun: off

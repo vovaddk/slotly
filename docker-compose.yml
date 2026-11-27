@@ -1,0 +1,17 @@
+services:
+  slotly:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /data/slotly.db
+    ports:
+      - '3000:3000'
+    volumes:
+      - slotly-data:/data
+      # Mount your own business config without rebuilding:
+      # - ./config/business.yaml:/app/config/business.yaml:ro
+
+volumes:
+  slotly-data:
